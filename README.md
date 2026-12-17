@@ -1,6 +1,6 @@
 # Pure.Primitives.Materialized
 
-Eagerly evaluated **Pure** primitive wrappers — hold a concrete .NET value and expose it through the `Pure.Primitives.Abstractions` interfaces.
+Adapters from **Pure** primitive interfaces to concrete .NET values — each `Materialized*` type takes a `Pure.Primitives.Abstractions` interface and exposes the corresponding raw .NET value through a `Value` property.
 
 [![.NET build & test](https://github.com/kudima03/Pure.Primitives.Materialized/actions/workflows/build-and-test.yml/badge.svg?branch=main)](https://github.com/kudima03/Pure.Primitives.Materialized/actions/workflows/build-and-test.yml)
 [![Build and Deploy](https://github.com/kudima03/Pure.Primitives.Materialized/actions/workflows/publish-nuget.yml/badge.svg?branch=main)](https://github.com/kudima03/Pure.Primitives.Materialized/actions/workflows/publish-nuget.yml)
@@ -9,14 +9,16 @@ Eagerly evaluated **Pure** primitive wrappers — hold a concrete .NET value and
 
 ## Overview
 
-`Pure.Primitives.Materialized` provides `Materialized*` wrappers that hold a pre-computed .NET value and expose it through the corresponding `Pure.Primitives.Abstractions` interface. Unlike the lazy implementations in [`Pure.Primitives`](https://github.com/kudima03/Pure.Primitives), these types accept the already-evaluated primitive and return it directly — no computation on access.
+`Pure.Primitives.Materialized` provides `Materialized*` adapters: each one takes a `Pure.Primitives.Abstractions` interface (for example `IBool`) as a constructor argument and exposes the corresponding raw .NET value (for example `bool`) through a property named `Value`.
 
-These wrappers are useful when bridging from evaluated .NET values (e.g., query results, deserialized data) back into the Pure type system without wrapping in a lazy expression.
+The `Materialized*` types do **not** implement any `Pure.Primitives.Abstractions` interface, so they cannot be passed where a Pure interface is expected. They are useful at the boundary where Pure values must be turned into plain .NET values (e.g., to hand them to an API that expects `bool`, `string` or `DateTime`).
+
+The wrapped interface is read each time `Value` is accessed. Nothing is evaluated or cached at construction, so reading `Value` repeatedly re-evaluates the wrapped value (see [#186](https://github.com/kudima03/Pure.Primitives.Materialized/issues/186)).
 
 ## Types
 
-| Type | Implements | Holds |
-|------|-----------|-------|
+| Type | Constructor argument | `Value` type |
+|------|----------------------|--------------|
 | `MaterializedBool` | `IBool` | `bool` |
 | `MaterializedChar` | `IChar` | `char` |
 | `MaterializedString` | `IString` | `string` |
@@ -27,12 +29,22 @@ These wrappers are useful when bridging from evaluated .NET values (e.g., query 
 | `MaterializedDateTime` | `IDateTime` | `DateTime` |
 | `MaterializedDayOfWeek` | `IDayOfWeek` | `DayOfWeek` |
 
-All types are `sealed record`s.
+All types are `sealed record`s with no base interface. `GetHashCode()` and `ToString()` throw `NotSupportedException`.
+
+## Usage
+
+```csharp
+using Pure.Primitives.Bool;
+using Pure.Primitives.Materialized.Bool;
+
+MaterializedBool materialized = new MaterializedBool(new True());
+bool value = materialized.Value; // true
+```
 
 ## Design Principles
 
-- **Eagerly evaluated** — value is stored at construction time; no deferred computation.
-- **Transparent** — each `Materialized*` type implements the same interface as its wrapped type.
+- **Adapter, not implementation** — each `Materialized*` type wraps a Pure interface and exposes a raw .NET value; it does not implement the interface itself.
+- **Not eager** — the wrapped value is evaluated on every `Value` access, not at construction.
 - **AOT-compatible** — no reflection; fully compatible with Native AOT.
 
 ## Dependencies
