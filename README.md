@@ -37,7 +37,7 @@ All types are `sealed record`s with no base interface. `GetHashCode()` and `ToSt
 
 ### Invalid values
 
-`MaterializedDate`, `MaterializedTime` and `MaterializedDateTime` throw `ArgumentException` (or the derived `ArgumentOutOfRangeException`) when `Value` is read and a component is out of range.
+`MaterializedDate`, `MaterializedTime` and `MaterializedDateTime` throw `ArgumentException` (or the derived `ArgumentOutOfRangeException`) when `Value` is read and a component is out of range. `MaterializedDayOfWeek` maps 1 (Monday) to 7 (Sunday) and throws `ArgumentException` for any other day number.
 
 ## Usage
 

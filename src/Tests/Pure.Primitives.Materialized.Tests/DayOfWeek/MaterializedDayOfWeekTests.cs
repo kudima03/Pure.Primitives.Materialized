@@ -1,4 +1,7 @@
+using Pure.Primitives.Abstractions.DayOfWeek;
+using Pure.Primitives.Abstractions.Number;
 using Pure.Primitives.DayOfWeek;
+using Pure.Primitives.Number;
 using MaterializedDayOfWeek = Pure.Primitives.Materialized.DayOfWeek.MaterializedDayOfWeek;
 
 namespace Pure.Primitives.Materialized.Tests.DayOfWeek;
@@ -68,6 +71,37 @@ public sealed record MaterializedDayOfWeekTests
         );
     }
 
+    [Theory]
+    [InlineData(0)]
+    [InlineData(8)]
+    [InlineData(ushort.MaxValue)]
+    public void ThrowExceptionOnInvalidDayNumber(int dayNumber)
+    {
+        ArgumentException exception = Assert.Throws<ArgumentException>(() =>
+            new MaterializedDayOfWeek(
+                new UnvalidatedDayOfWeek(new UShort((ushort)dayNumber))
+            ).Value
+        );
+
+        Assert.Equal("DayNumberValue is out of range.", exception.Message);
+    }
+
+    [Fact]
+    public void EvaluateOnEachValueReadOnly()
+    {
+        CountingNumber<ushort> dayNumber = new CountingNumber<ushort>(1);
+        MaterializedDayOfWeek materialized = new MaterializedDayOfWeek(
+            new UnvalidatedDayOfWeek(dayNumber)
+        );
+        Assert.Equal(0, dayNumber.Reads);
+
+        _ = materialized.Value;
+        Assert.Equal(1, dayNumber.Reads);
+
+        _ = materialized.Value;
+        Assert.Equal(2, dayNumber.Reads);
+    }
+
     [Fact]
     public void ThrowExceptionOnGetHashCode()
     {
@@ -82,5 +116,15 @@ public sealed record MaterializedDayOfWeekTests
         _ = Assert.Throws<NotSupportedException>(() =>
             new MaterializedDayOfWeek(new Monday()).ToString()
         );
+    }
+
+    private sealed record UnvalidatedDayOfWeek : IDayOfWeek
+    {
+        public UnvalidatedDayOfWeek(INumber<ushort> dayNumberValue)
+        {
+            DayNumberValue = dayNumberValue;
+        }
+
+        public INumber<ushort> DayNumberValue { get; }
     }
 }

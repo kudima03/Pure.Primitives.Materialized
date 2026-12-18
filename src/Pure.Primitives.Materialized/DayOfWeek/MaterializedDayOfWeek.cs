@@ -11,14 +11,20 @@ public sealed record MaterializedDayOfWeek
         _value = value;
     }
 
-    public System.DayOfWeek Value
-    {
-        get
+    public System.DayOfWeek Value =>
+        _value.DayNumberValue.NumberValue switch
         {
-            int dayNumber = _value.DayNumberValue.NumberValue;
-            return dayNumber == 7 ? System.DayOfWeek.Sunday : (System.DayOfWeek)dayNumber;
-        }
-    }
+            1 => System.DayOfWeek.Monday,
+            2 => System.DayOfWeek.Tuesday,
+            3 => System.DayOfWeek.Wednesday,
+            4 => System.DayOfWeek.Thursday,
+            5 => System.DayOfWeek.Friday,
+            6 => System.DayOfWeek.Saturday,
+            7 => System.DayOfWeek.Sunday,
+            _ => throw new ArgumentException(
+                $"{nameof(IDayOfWeek.DayNumberValue)} is out of range."
+            ),
+        };
 
     public override int GetHashCode()
     {

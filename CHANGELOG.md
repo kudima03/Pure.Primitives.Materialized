@@ -14,6 +14,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `Nanosecond`. .NET stores time in 100 ns ticks, so the value is rounded down:
   789 ns becomes 700 ns. A `Nanosecond` above 999 now throws
   `ArgumentException`; previously it was ignored.
+- **Breaking:** `MaterializedDayOfWeek` now throws `ArgumentException` for a day
+  number outside 1–7. Previously 0 became `Sunday`, and 8 or more became an
+  undefined `DayOfWeek` value.
 
 ---
 
