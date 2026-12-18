@@ -54,6 +54,21 @@ public sealed record MaterializedNumberTests
     }
 
     [Fact]
+    public void EvaluateOnEachValueReadOnly()
+    {
+        CountingNumber<int> source = new CountingNumber<int>(10);
+        Materialized.Number.MaterializedNumber<int> materialized =
+            new Materialized.Number.MaterializedNumber<int>(source);
+        Assert.Equal(0, source.Reads);
+
+        _ = materialized.Value;
+        Assert.Equal(1, source.Reads);
+
+        _ = materialized.Value;
+        Assert.Equal(2, source.Reads);
+    }
+
+    [Fact]
     public void ThrowExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

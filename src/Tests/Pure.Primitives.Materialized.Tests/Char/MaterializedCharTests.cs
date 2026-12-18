@@ -1,3 +1,4 @@
+using Pure.Primitives.Abstractions.Char;
 using Pure.Primitives.Materialized.Char;
 
 namespace Pure.Primitives.Materialized.Tests.Char;
@@ -22,6 +23,20 @@ public sealed record MaterializedCharTests
     }
 
     [Fact]
+    public void EvaluateOnEachValueReadOnly()
+    {
+        CountingChar source = new CountingChar();
+        MaterializedChar materialized = new MaterializedChar(source);
+        Assert.Equal(0, source.Reads);
+
+        _ = materialized.Value;
+        Assert.Equal(1, source.Reads);
+
+        _ = materialized.Value;
+        Assert.Equal(2, source.Reads);
+    }
+
+    [Fact]
     public void ThrowExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>
@@ -35,5 +50,19 @@ public sealed record MaterializedCharTests
         _ = Assert.Throws<NotSupportedException>(() =>
             new MaterializedChar(new Char('A')).ToString()
         );
+    }
+
+    private sealed record CountingChar : IChar
+    {
+        public int Reads { get; private set; }
+
+        public char CharValue
+        {
+            get
+            {
+                Reads++;
+                return 'A';
+            }
+        }
     }
 }

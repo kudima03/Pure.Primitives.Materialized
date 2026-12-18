@@ -38,20 +38,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-Initial release. Eagerly evaluated `Materialized*` wrappers that hold a
-pre-computed .NET value and expose it through the corresponding
-`Pure.Primitives.Abstractions` interface, with no deferred computation:
+Initial release. `Materialized*` adapters that take a
+`Pure.Primitives.Abstractions` interface and expose the corresponding .NET value
+through a `Value` property. The wrapped interface is read on every `Value` access:
 
-- **`MaterializedBool`** — implements `IBool`, holds a `bool`.
-- **`MaterializedChar`** — implements `IChar`, holds a `char`.
-- **`MaterializedString`** — implements `IString`, holds a `string`.
-- **`MaterializedNumber<T>`** — implements `INumber<T>` for any
-  `System.Numerics.INumber<T>`, holds a `T`.
-- **`MaterializedGuid`** — implements `IGuid`, holds a `Guid`.
-- **`MaterializedDate`** — implements `IDate`, holds a `DateOnly`.
-- **`MaterializedTime`** — implements `ITime`, holds a `TimeOnly`.
-- **`MaterializedDateTime`** — implements `IDateTime`, holds a `DateTime`.
-- **`MaterializedDayOfWeek`** — implements `IDayOfWeek`, holds a `DayOfWeek`.
+- **`MaterializedBool`** — takes an `IBool`, exposes a `bool`.
+- **`MaterializedChar`** — takes an `IChar`, exposes a `char`.
+- **`MaterializedString`** — takes an `IString`, exposes a `string`.
+- **`MaterializedNumber<T>`** — takes an `INumber<T>` for any
+  `System.Numerics.INumber<T>`, exposes a `T`.
+- **`MaterializedGuid`** — takes an `IGuid`, exposes a `Guid`.
+- **`MaterializedDate`** — takes an `IDate`, exposes a `DateOnly`.
+- **`MaterializedTime`** — takes an `ITime`, exposes a `TimeOnly`.
+- **`MaterializedDateTime`** — takes an `IDateTime`, exposes a `DateTime`.
+- **`MaterializedDayOfWeek`** — takes an `IDayOfWeek`, exposes a `DayOfWeek`.
 
 All types are `sealed record`s targeting `net8.0`, `net9.0`, and `net10.0`,
 and are AOT-compatible.
