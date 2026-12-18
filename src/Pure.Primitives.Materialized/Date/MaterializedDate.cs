@@ -18,6 +18,11 @@ public sealed record MaterializedDate
             _value.Day.NumberValue
         );
 
+    public bool Equals(MaterializedDate? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

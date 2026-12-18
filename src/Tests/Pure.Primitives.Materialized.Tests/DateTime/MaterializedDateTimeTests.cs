@@ -191,6 +191,24 @@ public sealed record MaterializedDateTimeTests
     }
 
     [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new MaterializedDateTime(new CurrentDateTime()).Equals(
+                new MaterializedDateTime(new CurrentDateTime())
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new MaterializedDateTime(new CurrentDateTime()).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

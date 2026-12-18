@@ -14,6 +14,11 @@ public sealed record MaterializedNumber<T>
 
     public T Value => _number.NumberValue;
 
+    public bool Equals(MaterializedNumber<T>? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

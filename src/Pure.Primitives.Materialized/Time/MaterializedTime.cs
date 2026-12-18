@@ -30,6 +30,11 @@ public sealed record MaterializedTime
             }
         );
 
+    public bool Equals(MaterializedTime? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

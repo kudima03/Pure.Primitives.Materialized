@@ -69,6 +69,26 @@ public sealed record MaterializedNumberTests
     }
 
     [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new Materialized.Number.MaterializedNumber<int>(new Int(10)).Equals(
+                new Materialized.Number.MaterializedNumber<int>(new Int(10))
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new Materialized.Number.MaterializedNumber<int>(new Int(10)).Equals(
+                new object()
+            )
+        );
+    }
+
+    [Fact]
     public void ThrowExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>

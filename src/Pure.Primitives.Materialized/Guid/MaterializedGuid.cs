@@ -13,6 +13,11 @@ public sealed record MaterializedGuid
 
     public System.Guid Value => _value.GuidValue;
 
+    public bool Equals(MaterializedGuid? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

@@ -29,7 +29,7 @@ The wrapped interface is read each time `Value` is accessed. Nothing is evaluate
 | `MaterializedDateTime` | `IDateTime` | `DateTime` |
 | `MaterializedDayOfWeek` | `IDayOfWeek` | `DayOfWeek` |
 
-All types are `sealed record`s with no base interface. `GetHashCode()` and `ToString()` throw `NotSupportedException`.
+All types are `sealed record`s with no base interface. `Equals()`, `GetHashCode()` and `ToString()` throw `NotSupportedException`.
 
 ### Time precision
 

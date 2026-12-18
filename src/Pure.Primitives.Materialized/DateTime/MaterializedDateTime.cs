@@ -19,6 +19,11 @@ public sealed record MaterializedDateTime
             new MaterializedTime(_value).Value
         );
 
+    public bool Equals(MaterializedDateTime? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

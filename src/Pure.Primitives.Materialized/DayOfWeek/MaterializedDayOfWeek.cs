@@ -26,6 +26,11 @@ public sealed record MaterializedDayOfWeek
             ),
         };
 
+    public bool Equals(MaterializedDayOfWeek? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();
