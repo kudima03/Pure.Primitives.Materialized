@@ -13,6 +13,11 @@ public sealed record MaterializedString
 
     public string Value => _value.TextValue;
 
+    public bool Equals(MaterializedString? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

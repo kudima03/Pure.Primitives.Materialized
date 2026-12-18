@@ -13,6 +13,11 @@ public sealed record MaterializedChar
 
     public char Value => _value.CharValue;
 
+    public bool Equals(MaterializedChar? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

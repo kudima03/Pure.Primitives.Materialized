@@ -1,3 +1,4 @@
+using Pure.Primitives.Abstractions.Guid;
 using Pure.Primitives.Materialized.Guid;
 
 namespace Pure.Primitives.Materialized.Tests.Guid;
@@ -22,6 +23,36 @@ public sealed record MaterializedGuidTests
     }
 
     [Fact]
+    public void EvaluateOnEachValueReadOnly()
+    {
+        CountingGuid source = new CountingGuid();
+        MaterializedGuid materialized = new MaterializedGuid(source);
+        Assert.Equal(0, source.Reads);
+
+        _ = materialized.Value;
+        Assert.Equal(1, source.Reads);
+
+        _ = materialized.Value;
+        Assert.Equal(2, source.Reads);
+    }
+
+    [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new MaterializedGuid(new Guid()).Equals(new MaterializedGuid(new Guid()))
+        );
+    }
+
+    [Fact]
+    public void ThrowExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new MaterializedGuid(new Guid()).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>
@@ -35,5 +66,19 @@ public sealed record MaterializedGuidTests
         _ = Assert.Throws<NotSupportedException>(() =>
             new MaterializedGuid(new Guid()).ToString()
         );
+    }
+
+    private sealed record CountingGuid : IGuid
+    {
+        public int Reads { get; private set; }
+
+        public System.Guid GuidValue
+        {
+            get
+            {
+                Reads++;
+                return System.Guid.Empty;
+            }
+        }
     }
 }

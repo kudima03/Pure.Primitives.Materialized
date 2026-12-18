@@ -13,6 +13,11 @@ public sealed record MaterializedBool
 
     public bool Value => _value.BoolValue;
 
+    public bool Equals(MaterializedBool? other)
+    {
+        throw new NotSupportedException();
+    }
+
     public override int GetHashCode()
     {
         throw new NotSupportedException();

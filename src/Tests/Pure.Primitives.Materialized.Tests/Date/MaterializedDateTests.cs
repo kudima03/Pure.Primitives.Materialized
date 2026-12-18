@@ -16,6 +16,48 @@ public sealed record MaterializedDateTests
     }
 
     [Fact]
+    public void EvaluateOnEachValueReadOnly()
+    {
+        CountingNumber<ushort>[] components =
+        [
+            .. Enumerable.Range(0, 3).Select(_ => new CountingNumber<ushort>(1)),
+        ];
+        MaterializedDate materialized = new MaterializedDate(
+            new UnvalidatedDateTime
+            {
+                Day = components[0],
+                Month = components[1],
+                Year = components[2],
+            }
+        );
+        Assert.All(components, component => Assert.Equal(0, component.Reads));
+
+        _ = materialized.Value;
+        Assert.All(components, component => Assert.Equal(1, component.Reads));
+
+        _ = materialized.Value;
+        Assert.All(components, component => Assert.Equal(2, component.Reads));
+    }
+
+    [Fact]
+    public void ThrowExceptionOnEquals()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new MaterializedDate(new CurrentDate()).Equals(
+                new MaterializedDate(new CurrentDate())
+            )
+        );
+    }
+
+    [Fact]
+    public void ThrowExceptionOnEqualsWithAnotherType()
+    {
+        _ = Assert.Throws<NotSupportedException>(() =>
+            new MaterializedDate(new CurrentDate()).Equals(new object())
+        );
+    }
+
+    [Fact]
     public void ThrowExceptionOnGetHashCode()
     {
         _ = Assert.Throws<NotSupportedException>(() =>
