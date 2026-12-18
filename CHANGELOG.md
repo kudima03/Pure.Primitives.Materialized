@@ -6,6 +6,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Fixed
+
+- **Breaking:** `MaterializedTime` and `MaterializedDateTime` no longer drop
+  `Nanosecond`. .NET stores time in 100 ns ticks, so the value is rounded down:
+  789 ns becomes 700 ns. A `Nanosecond` above 999 now throws
+  `ArgumentException`; previously it was ignored.
+
+---
+
 ## [0.2.0] — 2026-11-11
 
 ### Added

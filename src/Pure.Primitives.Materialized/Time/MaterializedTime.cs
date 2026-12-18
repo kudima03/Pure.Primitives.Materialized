@@ -18,6 +18,16 @@ public sealed record MaterializedTime
             _value.Second.NumberValue,
             _value.Millisecond.NumberValue,
             _value.Microsecond.NumberValue
+        ).Add(
+            _value.Nanosecond.NumberValue switch
+            {
+                < 1000 and ushort nanosecond => TimeSpan.FromTicks(
+                    nanosecond / TimeSpan.NanosecondsPerTick
+                ),
+                _ => throw new ArgumentException(
+                    $"{nameof(ITime.Nanosecond)} is out of range."
+                ),
+            }
         );
 
     public override int GetHashCode()

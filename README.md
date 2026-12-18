@@ -31,6 +31,14 @@ The wrapped interface is read each time `Value` is accessed. Nothing is evaluate
 
 All types are `sealed record`s with no base interface. `GetHashCode()` and `ToString()` throw `NotSupportedException`.
 
+### Time precision
+
+.NET stores time in 100 ns ticks, so `MaterializedTime` and `MaterializedDateTime` round `Nanosecond` down to a multiple of 100: 789 ns becomes 700 ns. They never round up, so 23:59:59.999999 and 999 ns stays on the same day.
+
+### Invalid values
+
+`MaterializedDate`, `MaterializedTime` and `MaterializedDateTime` throw `ArgumentException` (or the derived `ArgumentOutOfRangeException`) when `Value` is read and a component is out of range.
+
 ## Usage
 
 ```csharp
